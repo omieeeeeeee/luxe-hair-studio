@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Luxe Hair Studio - Downtown LA's premier destination for balayage, color corrections, and precision cuts. European-trained stylists, luxury products.">
+    <meta property="og:title" content="Luxe Hair Studio - European-Trained Hair Artistry in Los Angeles">
+    <meta property="og:description" content="Transform your hair with master stylists trained in Paris and Milan. Specializing in balayage and color corrections.">
+    <meta property="og:type" content="website">
+    <title>Luxe Hair Studio - European-Trained Hair Artistry in Los Angeles</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&family=Sora:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --blush: #E8C4C8;
+            --charcoal: #2C2C2C;
+            --champagne: #C5A880;
+            --off-white: #FAF9F6;
+            --transition-slow: 800ms cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-medium: 500ms cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        body {
+            font-family: 'Sora', sans-serif;
+            font-size: 16px;
+            line-height: 1.7;
+            color: var(--charcoal);
+            background: var(--off-white);
+            font-weight: 300;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 400;
+            letter-spacing: -0.02em;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(250, 249, 246, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 24px 20px;
+            transition: var(--transition-medium);
+        }
+
+        nav.scrolled {
+            padding: 16px 20px;
+            box-shadow: 0 1px 0 rgba(44, 44, 44, 0.05);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 20px;
+            color: var(--charcoal);
+            text-decoration: none;
+            letter-spacing: 0.05em;
+        }
+
+        .nav-links {
+            display: none;
+            gap: 40px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--charcoal);
+            text-decoration: none;
+            font-size: 14px;
+            letter-spacing: 0.05em;
+            position: relative;
+            transition: var(--transition-medium);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--champagne);
+            transition: var(--transition-medium);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-cta {
+            border: 1px solid var(--charcoal);
+            padding: 10px 24px;
+            text-decoration: none;
+            color: var(--charcoal);
+            font-size: 13px;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            transition: var(--transition-slow);
+            background: transparent;
+        }
+
+        .nav-cta:hover {
+            background: var(--charcoal);
+            color: var(--off-white);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            position: relative;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(rgba(232, 196, 200, 0.12), rgba(197, 168, 128, 0.08)), url('https://images.unsplash.com/photo-1560066984-138dadb4c035?w=1600&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            padding: 120px 20px 80px;
+        }
+
+        .hero-content {
+            max-width: 600px;
+            margin: 0 auto;
+            text-align: center;
+            opacity: 0;
+            transform: translateY(40px);
+            animation: fadeInUp 1200ms cubic-bezier(0.4, 0, 0.2, 1) 300ms forwards;
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            line-height: 1.2;
+            margin-bottom: 24px;
+            color: var(--charcoal);
+        }
+
+        .hero p {
+            font-size: 18px;
+            margin-bottom: 40px;
+            color: var(--charcoal);
+            max-width: 480px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-cta {
+            display: inline-block;
+            border: 1px solid var(--charcoal);
+            padding: 16px 48px;
+            text-decoration: none;
+            color: var(--charcoal);
+            font-size: 13px;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            transition: var(--transition-slow);
+            background: rgba(250, 249, 246, 0.5);
+            backdrop-filter: blur(5px);
+        }
+
+        .hero-cta:hover {
+            background: var(--charcoal);
+            color: var(--off-white);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(44, 44, 44, 0.15);
+        }
+
+        /* Scroll indicator */
+        .scroll-indicator {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 1px;
+            height: 60px;
+            background: linear-gradient(to bottom, transparent, var(--charcoal));
+            opacity: 0.4;
+        }
+
+        /* Editorial Split Section */
+        .editorial-split {
+            padding: 120px 20px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .split-container {
+            display: grid;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .split-image {
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+            opacity: 0;
+            transform: translateX(-30px);
+            transition: var(--transition-slow);
+        }
+
+        .split-image.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .split-content {
+            max-width: 480px;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: var(--transition-slow);
+            transition-delay: 200ms;
+        }
+
+        .split-content.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .split-content h2 {
+            font-size: 42px;
+            line-height: 1.2;
+            margin-bottom: 32px;
+            color: var(--charcoal);
+        }
+
+        .split-content p {
+            margin-bottom: 24px;
+            font-size: 17px;
+        }
+
+        .split-content .signature {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            color: var(--champagne);
+            margin-top: 32px;
+        }
+
+        /* Services Grid */
+        .services {
+            background: linear-gradient(rgba(44, 44, 44, 0.88), rgba(44, 44, 44, 0.92)), url('https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=1600&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            padding: 120px 20px;
+            color: var(--off-white);
+        }
+
+        .services-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .services h2 {
+            font-size: 48px;
+            text-align: center;
+            margin-bottom: 80px;
+            color: var(--off-white);
+        }
+
+        .services-grid {
+            display: grid;
+            gap: 60px;
+        }
+
+        .service-card {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: var(--transition-slow);
+        }
+
+        .service-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .service-card h3 {
+            font-size: 28px;
+            margin-bottom: 16px;
+            color: var(--blush);
+        }
+
+        .service-card p {
+            font-size: 16px;
+            line-height: 1.8;
+            max-width: 600px;
+        }
+
+        /* Staggered Process */
+        .process {
+            padding: 120px 20px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .process h2 {
+            font-size: 42px;
+            text-align: center;
+            margin-bottom: 100px;
+        }
+
+        .process-steps {
+            display: grid;
+            gap: 80px;
+        }
+
+        .step {
+            display: grid;
+            gap: 24px;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: var(--transition-slow);
+        }
+
+        .step.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .step-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 72px;
+            color: var(--blush);
+            opacity: 0.3;
+            line-height: 1;
+        }
+
+        .step h3 {
+            font-size: 24px;
+            margin-bottom: 12px;
+        }
+
+        .step p {
+            font-size: 16px;
+            max-width: 560px;
+        }
+
+        /* Full Bleed Gallery */
+        .gallery {
+            padding: 120px 0;
+            background: var(--charcoal);
+        }
+
+        .gallery h2 {
+            font-size: 48px;
+            text-align: center;
+            color: var(--off-white);
+            margin-bottom: 80px;
+            padding: 0 20px;
+        }
+
+        .gallery-scroll {
+            display: flex;
+            gap: 24px;
+            overflow-x: auto;
+            padding: 0 20px 40px;
+            scroll-snap-type: x mandatory;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
+        }
+
+        .gallery-scroll::-webkit-scrollbar {
+            display: none;
+        }
+
+        .gallery-item {
+            flex: 0 0 85%;
+            height: 500px;
+            scroll-snap-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition-slow);
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.05);
+        }
+
+        /* Expertise Section */
+        .expertise {
+            background: linear-gradient(rgba(197, 168, 128, 0.08), rgba(232, 196, 200, 0.12)), url('https://images.unsplash.com/photo-1600948836101-f9ffda59d250?w=1600&q=80');
+            background-size: cover;
+            background-position: center;
+            padding: 120px 20px;
+        }
+
+        .expertise-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .expertise h2 {
+            font-size: 48px;
+            margin-bottom: 40px;
+        }
+
+        .expertise-intro {
+            font-size: 18px;
+            margin-bottom: 60px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .expertise-grid {
+            display: grid;
+            gap: 40px;
+            margin-top: 60px;
+        }
+
+        .expertise-item {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: var(--transition-slow);
+        }
+
+        .expertise-item.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .expertise-item h3 {
+            font-size: 22px;
+            margin-bottom: 12px;
+            color: var(--champagne);
+        }
+
+        .expertise-item p {
+            font-size: 15px;
+        }
+
+        /* Products Section */
+        .products {
+            padding: 120px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .products-header {
+            text-align: center;
+            margin-bottom: 80px;
+        }
+
+        .products h2 {
+            font-size: 42px;
+            margin-bottom: 24px;
+        }
+
+        .products-intro {
+            font-size: 17px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .products-display {
+            display: grid;
+            gap: 60px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .product-feature {
+            display: grid;
+            gap: 24px;
+            text-align: center;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: var(--transition-slow);
+        }
+
+        .product-feature.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .product-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 36px;
+            color: var(--champagne);
+            font-style: italic;
+        }
+
+        .product-feature p {
+            font-size: 15px;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        /* Testimonial Section */
+        .testimonial {
+            background: var(--blush);
+            padding: 100px 20px;
+        }
+
+        .testimonial-content {
+            max-width: 700px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .testimonial blockquote {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            line-height: 1.5;
+            color: var(--charcoal);
+            margin-bottom: 32px;
+            font-style: italic;
+        }
+
+        .testimonial-author {
+            font-size: 14px;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--charcoal);
+            opacity: 0.7;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(rgba(44, 44, 44, 0.92), rgba(44, 44, 44, 0.95)), url('https://images.unsplash.com/photo-1562322140-8baeececf3df?w=1600&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            padding: 140px 20px;
+            text-align: center;
+            color: var(--off-white);
+        }
+
+        .cta-content {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .cta-content h2 {
+            font-size: 52px;
+            margin-bottom: 32px;
+            color: var(--off-white);
+        }
+
+        .cta-content p {
+            font-size: 17px;
+            margin-bottom: 48px;
+        }
+
+        .cta-button {
+            display: inline-block;
+            border: 1px solid var(--off-white);
+            padding: 18px 56px;
+            text-decoration: none;
+            color: var(--off-white);
+            font-size: 13px;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            transition: var(--transition-slow);
+            background: transparent;
+        }
+
+        .cta-button:hover {
+            background: var(--off-white);
+            color: var(--charcoal);
+            transform: translateY(-3px);
+            box-shadow: 0 12px 32px rgba(250, 249, 246, 0.2);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--charcoal);
+            color: var(--off-white);
+            padding: 80px 20px 40px;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            gap: 60px;
+            margin-bottom: 60px;
+        }
+
+        .footer-brand h3 {
+            font-size: 24px;
+            margin-bottom: 16px;
+        }
+
+        .footer-brand p {
+            font-size: 14px;
+            opacity: 0.7;
+            line-height: 1.8;
+        }
+
+        .footer-section h4 {
+            font-family: 'Sora', sans-serif;
+            font-size: 13px;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            color: var(--blush);
+            font-weight: 400;
+        }
+
+        .footer-section p,
+        .footer-section a {
+            font-size: 14px;
+            line-height: 2;
+            color: var(--off-white);
+            text-decoration: none;
+            opacity: 0.7;
+            transition: var(--transition-medium);
+            display: block;
+        }
+
+        .footer-section a:hover {
+            opacity: 1;
+            color: var(--champagne);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 40px;
+            border-top: 1px solid rgba(250, 249, 246, 0.1);
+            font-size: 13px;
+            opacity: 0.5;
+        }
+
+        /* Media Queries - Mobile First */
+        @media (min-width: 768px) {
+            .nav-links {
+                display: flex;
+            }
+
+            .hero h1 {
+                font-size: 68px;
+            }
+
+            .split-container {
+                grid-template-columns: 1fr 1fr;
+                gap: 80px;
+            }
+
+            .split-container.reverse {
+                direction: rtl;
+            }
+
+            .split-container.reverse > * {
+                direction: ltr;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 80px 60px;
+            }
+
+            .process-steps {
+                gap: 100px;
+            }
+
+            .step {
+                grid-template-columns: 120px 1fr;
+                gap: 40px;
+                align-items: start;
+            }
+
+            .gallery-item {
+                flex: 0 0 45%;
+            }
+
+            .expertise-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 60px;
+            }
+
+            .products-display {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 80px;
+            }
+
+            .footer-content {
+                grid-template-columns: 2fr 1fr 1fr;
+                gap: 80px;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .hero h1 {
+                font-size: 82px;
+            }
+
+            .split-content h2 {
+                font-size: 56px;
+            }
+
+            .gallery-item {
+                flex: 0 0 32%;
+            }
+
+            .expertise-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        /* Utility class for animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: var(--transition-slow);
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Focus states */
+        a:focus,
+        button:focus {
+            outline: 2px solid var(--champagne);
+            outline-offset: 4px;
+        }
+    </style>
+</head>
+<body>
+    <nav id="mainNav">
+        <div class="nav-container">
+            <a href="#" class="logo">LUXE HAIR STUDIO</a>
+            <ul class="nav-links">
+                <li><a href="#services">Services</a></li>
+                <li><a href="#expertise">Expertise</a></li>
+                <li><a href="#gallery">Gallery</a></li>
+            </ul>
+            <a href="#book" class="nav-cta">Book Appointment</a>
+        </div>
+    </nav>
+
+    <main>
+        <section class="hero">
+            <div class="hero-content">
+                <h1>Hair Artistry Refined in Los Angeles</h1>
+                <p>European-trained masters specializing in transformative color and precision cuts that photograph beautifully.</p>
+                <a href="#book" class="hero-cta">Book Your Appointment</a>
+            </div>
+            <div class="scroll-indicator"></div>
+        </section>
+
+        <section class="editorial-split">
+            <div class="split-container">
+                <img src="https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?w=800&q=80" alt="Precision balayage color application technique" class="split-image fade-in" loading="lazy">
+                <!-- REPLACE: Client photo of stylist at work -->
+                <div class="split-content fade-in">
+                    <h2>Trained Where Excellence Begins</h2>
+                    <p>Every stylist at Luxe brings over a decade of experience and advanced training from the most prestigious academies in Paris and Milan.</p>
+                    <p>We don't follow trends. We understand the architecture of hair, the science of color, and the artistry required to create transformations that last.</p>
+                    <p class="signature">Master craftsmanship, every appointment</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="services" class="services">
+            <div class="services-container">
+                <h2>Our Specializations</h2>
+                <div class="services-grid">
+                    <div class="service-card fade-in">
+                        <h3>Balayage & Color Melting</h3>
+                        <p>Hand-painted dimension that looks natural in any light. Our balayage technique creates seamless transitions and sun-kissed radiance that photographs flawlessly.</p>
+                    </div>
+                    <div class="service-card fade-in">
+                        <h3>Color Corrections</h3>
+                        <p>Transforming color mishaps into masterpieces. We specialize in complex corrections that restore hair health while achieving your ideal shade.</p>
+                    </div>
+                    <div class="service-card fade-in">
+                        <h3>Precision Cutting</h3>
+                        <p>Architecture-based cuts tailored to your face shape and lifestyle. Our techniques ensure your style maintains its shape as it grows.</p>
+                    </div>
+                    <div class="service-card fade-in">
+                        <h3>Luxury Treatments</h3>
+                        <p>Deep conditioning and bond-building treatments using Oribe and Davines formulas to restore brilliance and strength.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="process">
+            <h2>The Luxe Experience</h2>
+            <div class="process-steps">
+                <div class="step fade-in">
+                    <div class="step-number">01</div>
+                    <div>
+                        <h3>Consultation</h3>
+                        <p>We begin with an in-depth analysis of your hair history, texture, and lifestyle to design a personalized transformation plan.</p>
+                    </div>
+                </div>
+                <div class="step fade-in">
+                    <div class="step-number">02</div>
+                    <div>
+                        <h3>Custom Formulation</h3>
+                        <p>Your colorist blends bespoke formulas using premium Oribe and Davines products, ensuring optimal results and hair health.</p>
+                    </div>
+                </div>
+                <div class="step fade-in">
+                    <div class="step-number">03</div>
+                    <div>
+                        <h3>Artistry</h3>
+                        <p>Techniques perfected in European salons are applied with meticulous attention to detail, creating dimension and movement.</p>
+                    </div>
+                </div>
+                <div class="step fade-in">
+                    <div class="step-number">04</div>
+                    <div>
+                        <h3>Finishing</h3>
+                        <p>Your style is completed with a precision cut and styling session, plus personalized care instructions for lasting results.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="gallery" class="gallery">
+            <h2>Transformations</h2>
+            <div class="gallery-scroll">
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1582095133179-bfd08e2fc6b3?w=800&q=80" alt="Blonde balayage transformation with warm tones" loading="lazy">
+                    <!-- REPLACE: Before/after client transformation -->
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1633681926022-84c23e8cb2d6?w=800&q=80" alt="Brunette color correction with rich dimension" loading="lazy">
+                    <!-- REPLACE: Before/after client transformation -->
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1492106087820-71f1a00d2b11?w=800&q=80" alt="Precision layered cut with movement" loading="lazy">
+                    <!-- REPLACE: Before/after client transformation -->
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1519699047748-de8e457a634e?w=800&q=80" alt="Highlighted blonde with natural dimension" loading="lazy">
+                    <!-- REPLACE: Before/after client transformation -->
+                </div>
+            </div>
+        </section>
+
+        <section id="expertise" class="expertise">
+            <div class="expertise-content">
+                <h2>European Standards, LA Style</h2>
+                <p class="expertise-intro">Our commitment to excellence extends beyond technique to the products we choose and the ongoing education we pursue.</p>
+                <div class="expertise-grid">
+                    <div class="expertise-item fade-in">
+                        <h3>Parisian Training</h3>
+                        <p>Advanced color theory and application methods from Institut de Formation Coiffure Paris.</p>
+                    </div>
+                    <div class="expertise-item fade-in">
+                        <h3>Milanese Precision</h3>
+                        <p>Architectural cutting techniques from Accademia del Taglio Milano.</p>
+                    </div>
+                    <div class="expertise-item fade-in">
+                        <h3>Continuous Education</h3>
+                        <p>Quarterly masterclasses and international workshops to stay ahead of evolving techniques.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="products">
+            <div class="products-header">
+                <h2>Luxury Product Lines</h2>
+                <p class="products-intro">We exclusively use Oribe and Davines—both recognized worldwide for clean formulations and exceptional performance.</p>
+            </div>
+            <div class="products-display">
+                <div class="product-feature fade-in">
+                    <div class="product-logo">Oribe</div>
+                    <p>Ultra-premium formulas inspired by haute couture, delivering transformative results with sophisticated fragrances.</p>
+                </div>
+                <div class="product-feature fade-in">
+                    <div class="product-logo">Davines</div>
+                    <p>Sustainable Italian luxury focused on hair wellness, using natural ingredients and carbon-neutral production.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="testimonial">
+            <div class="testimonial-content">
+                <blockquote>"After years of disappointing salon experiences, Luxe finally gave me the hair I've always wanted. The balayage is seamless and my cut grows out beautifully."</blockquote>
+                <p class="testimonial-author">— Jessica M., Marketing Director</p>
+            </div>
+        </section>
+
+        <section id="book" class="cta-section">
+            <div class="cta-content">
+                <h2>Begin Your Transformation</h2>
+                <p>Limited availability. Our master stylists book weeks in advance. Reserve your consultation today.</p>
+                <a href="tel:+13105551234" class="cta-button">Book Your Appointment</a>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-brand">
+                <h3>Luxe Hair Studio</h3>
+                <p>European-trained hair artistry in the heart of downtown Los Angeles. Specializing in transformative color and precision cuts since 2020.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Visit</h4>
+                <p>123 South Broadway<br>Los Angeles, CA 90012</p>
+                <p>Tuesday – Saturday<br>10am – 7pm</p>
+            </div>
+            <div class="footer-section">
+                <h4>Connect</h4>
+                <a href="tel:+13105551234">(310) 555-1234</a>
+                <a href="mailto:hello@luxehairstudio.com">hello@luxehairstudio.com</a>
+                <a href="https://instagram.com/luxehairstudio" target="_blank" rel="noopener">Instagram</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Luxe Hair Studio. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Scroll-triggered animations
+        const observerOptions = {
+            threshold: 0.15,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry, index) => {
+                if (entry.isIntersecting) {
+                    setTimeout(() => {
+                        entry.target.classList.add('visible');
+                    }, index * 100);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+        // Navbar scroll effect
+        const nav = document.getElementById('mainNav');
+        let lastScroll = 0;
+
+        window.addEventListener('scroll', () => {
+            const currentScroll = window.pageYOffset;
+            
+            if (currentScroll > 100) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+            
+            lastScroll = currentScroll;
+        });
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const href = this.getAttribute('href');
+                if (href === '#') return;
+                
+                e.preventDefault();
+                const target = document.querySelector(href);
+                if (target) {
+                    const offsetTop = target.offsetTop - 80;
+                    window.scrollTo({
+                        top: offsetTop,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Gallery scroll reveal
+        const galleryItems = document.querySelectorAll('.gallery-item');
+        const galleryObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'scale(1)';
+                }
+            });
+        }, { threshold: 0.3 });
+
+        galleryItems.forEach(item => {
+            item.style.opacity = '0';
+            item.style.transform = 'scale(0.95)';
+            item.style.transition = 'opacity 800ms ease, transform 800ms ease';
+            galleryObserver.observe(item);
+        });
+
+        // Service cards stagger
+        const serviceCards = document.querySelectorAll('.service-card');
+        serviceCards.forEach((card, index) => {
+            card.style.transitionDelay = `${index * 150}ms`;
+        });
+
+        // Expertise items stagger
+        const expertiseItems = document.querySelectorAll('.expertise-item');
+        expertiseItems.forEach((item, index) => {
+            item.style.transitionDelay = `${index * 150}ms`;
+        });
+
+        // Product features stagger
+        const productFeatures = document.querySelectorAll('.product-feature');
+        productFeatures.forEach((feature, index) => {
+            feature.style.transitionDelay = `${index * 200}ms`;
+        });
+    </script>
+</body>
+</html>
+```
